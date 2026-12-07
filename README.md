@@ -8,9 +8,14 @@ I spent 20 years in the Navy, most of it in supply, finance, and logistics, incl
 
 ## Selected Work
 
-### [PCAP Pattern Detector](https://github.com/RobertMyersCloud/pcap-pattern-detector) — scan and beacon detection in Python
+### [PCAP Pattern Detector](https://github.com/RobertMyersCloud/pcap-pattern-detector) — scan, beacon, and DNS tunneling detection in Python
 
-Two detectors that read a packet capture and flag port scanning and beacon-like traffic. I tested them on new traffic from my lab, including traffic built to get past them. That testing found two bugs: a fast scan hidden by one later connection, and retried SYNs counted as new connections. I fixed both, set the beacon threshold from measurements, and listed the limits that remain.
+Three detectors that read a packet capture and flag port scanning, beacon-like traffic, and data tunneled out through DNS queries. I tested each one on traffic from my lab, including traffic built to get past them, then scored all three against a 12-hour capture of my own workstation's traffic with three attacks hidden in it.
+
+- All three attacks were caught. The scan and DNS detectors raised no false alerts.
+- The beacon detector flagged five legitimate scheduled services. I traced each one to its source, allowlisted it, and confirmed the attack was still the only alert.
+- Testing found a fast scan hidden by one later connection and retried SYNs counted as new connections, both fixed. It also showed that tshark's DNS query filter overcounted my tunnel by 26%, because each ICMP error carries a copy of the query.
+- Automated tests run on every push. I proved the DNS tests by breaking the code on purpose four ways, and each break was caught.
 
 ### [Prove-It](https://github.com/RobertMyersCloud/prove-it) — network foundations
 
