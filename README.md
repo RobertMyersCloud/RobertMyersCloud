@@ -17,6 +17,21 @@ Three detectors that read a packet capture and flag port scanning, beacon-like t
 - Testing found a fast scan hidden by one later connection and retried SYNs counted as new connections, both fixed. It also showed that tshark's DNS query filter overcounted my tunnel by 26%, because each ICMP error carries a copy of the query.
 - Automated tests run on every push. I proved the DNS tests by breaking the code on purpose four ways, and each break was caught.
 
+### [SOC Lab](https://github.com/RobertMyersCloud/soc-lab) — Splunk build and investigation
+
+Security operations work on a Splunk server I built and run myself, segmented so the lab reaches the internet but not my household network. The first investigation is Splunk's Boss of the SOC v3 dataset: 1.9 million events from one day at a fictional company.
+
+- Two findings: a subdomain brute-force (114,913 DNS lookups in 8 minutes), and an S3 bucket made writable by anyone, after which an outsider replaced the website's code package and a new production server deployed it. I reconstructed the timeline through containment and recovery.
+- Ruled out three false leads, and traced 9,212 "missing" Sysmon events to a renamed sourcetype.
+- Every claim is backed by the search that produced it.
+
+### [Cyber Defense Labs](https://github.com/RobertMyersCloud/cyber-defense-labs) — SANS coursework rebuilt on my own lab
+
+Hands-on labs I build and run on my own lab while working through the SANS Technology Institute program: my own setup, my own traffic, and my own results, with no course material reproduced.
+
+- Zeek and Snort 3 on my own traffic: broke down a DNS volume spike, wrote and tested my own Snort rules, and found and closed an LLMNR exposure on a Windows host.
+- Packet triage with tshark: found traffic the logs never show, identified devices from MAC vendors without sending a packet, and worked out why three tools disagreed about the same checksums.
+
 ### [Prove-It](https://github.com/RobertMyersCloud/prove-it) — network foundations
 
 You can't spot abnormal traffic until you know what normal looks like. This repository is where I prove I know normal, from Ethernet and ARP up through routing, NAT, VLANs, and access control, all on a segmented lab range I built and tested.
