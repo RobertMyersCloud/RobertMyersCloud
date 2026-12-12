@@ -36,6 +36,14 @@ A Microsoft 365 Business Premium tenant I built and administered: users, groups,
 - Traced a noncompliant Intune device to one invalid compliance setting, fixed it, and confirmed the device went compliant
 - Found four standing Global Administrators, one an external account holding 22 roles, and wrote the plan to cut that to two break-glass accounts
 
+### [Entra Access Governance](https://github.com/RobertMyersCloud/entra-access-governance): governance flows, start to finish
+
+Four flows carried out by hand in a second tenant, each walked through screenshot by screenshot and ending with where the evidence stops.
+
+- A joiner-mover-leaver run: account created, access granted through a group, moved from Finance to HR, then disabled with sessions revoked
+- A quarterly access review on a finance group, where I denied an inactive user with a written reason
+- A PIM activation for Security Reader that required MFA, justification and approval, and went to pending approval
+
 ---
 
 ## Security Work
