@@ -2,7 +2,13 @@
 
 **Systems administration and identity: Windows Server, Active Directory, Microsoft 365 / Entra ID, and Linux.**
 
-I ran a command IT department in the Navy: Active Directory, account provisioning, and CAC/PKI for about 2,150 people, in a two-person shop. Later I ran the command's security program day to day: access and clearance actions for 1,687 people across 42 commands. Since then I've rebuilt those skills on my own hardware. I run a Proxmox hypervisor, a segmented VLAN network behind an edge firewall, a Windows Server domain, and a Microsoft Entra ID tenant. Every project here comes from that lab and is backed by evidence I collected myself.
+I led a two-person IT shop in the Navy: Active Directory, Group Policy, account provisioning, and CAC/PKI for about 1,300–1,500 users. Later, as Assistant Security Manager, I ran the security program day to day for 1,687 people across 42 active and reserve commands. Since then I've rebuilt those skills on my own hardware. I run a Proxmox hypervisor, a segmented VLAN network behind an edge firewall, a Windows Server domain, and a Microsoft Entra ID tenant. Every project here comes from that lab and is backed by evidence I collected myself.
+
+### Start here
+
+1. **[AD Infrastructure Lab](https://github.com/RobertMyersCloud/ad-infrastructure-lab)**: a Windows Server 2025 forest built from scratch, with an unexplained reboot and a two-hour time drift traced and fixed
+2. **[Entra Identity Lab](https://github.com/RobertMyersCloud/entra-identity-lab)**: Microsoft 365 tenant administration, including finding four standing Global Administrators and writing the plan to cut that to two break-glass accounts
+3. **[Entra Access Governance](https://github.com/RobertMyersCloud/entra-access-governance)**: joiner-mover-leaver, access review, PIM activation and report-only Conditional Access, each shown up to where the evidence stops
 
 ---
 
@@ -12,7 +18,7 @@ I ran a command IT department in the Navy: Active Directory, account provisionin
 
 A new forest, `lab.internal`, built on my Proxmox host and recorded phase by phase. Each phase shows the command output, what went wrong, how I found the cause, and how I proved the fix.
 
-- Promoted the first domain controller, then verified DNS, the DC locator records, dcdiag, SYSVOL, the RID pool and the time source
+- Promoted the first domain controller, then verified DNS, dcdiag, SYSVOL, the RID pool and the time source
 - Traced an unexplained reboot during promotion to the license monitor, through the event log. The evaluation had never activated, because the server had no DNS server
 - Found the domain controller running two hours off real time with nothing flagging it, and set it up as the domain's external time source
 - Built the OUs, groups, users and a separate admin account with a PowerShell script that's safe to rerun. Fixed it after it reported "created" for 11 accounts a rejected password had left half-built
@@ -36,22 +42,23 @@ Built an Ubuntu Server VM on Proxmox, installed and configured Splunk Enterprise
 
 ## Identity and Access (Microsoft Entra ID)
 
-### [Entra Identity Lab](https://github.com/RobertMyersCloud/entra-identity-lab) — Microsoft 365 tenant, end to end
+### [Entra Identity Lab](https://github.com/RobertMyersCloud/entra-identity-lab) — Microsoft 365 tenant build
 
-A Microsoft 365 Business Premium tenant I built and administered: users, groups, roles, and licensing; SSPR and authentication methods; Conditional Access; Intune enrollment and compliance; PIM; access reviews; enterprise apps and SSO; and hybrid sync planning. Changes were exported with Microsoft Graph PowerShell before and after, so each one is backed by data.
+A Microsoft 365 Business Premium tenant I built and administered: users, groups, roles, and group-based licensing; SSPR and authentication methods; Conditional Access; Intune enrollment and compliance; PIM; and an enterprise app with group-based assignment. Changes were exported with Microsoft Graph PowerShell before and after, so each one is backed by data. The repo separates what was tested from what was only configured or planned: Conditional Access ran report-only, PIM was set up as an eligible assignment, the access review never started, and hybrid sync is a written plan.
 
 - Ran Conditional Access in report-only mode and confirmed from the sign-in logs that enforcing MFA would not have locked out the pilot users
 - Found that a "50% sign-in failure rate" was really 7 failures: 43 of the 50 error codes were normal interrupt prompts
 - Traced a noncompliant Intune device to one invalid compliance setting, fixed it, and confirmed the device went compliant
 - Found four standing Global Administrators, one an external account holding 22 roles, and wrote the plan to cut that to two break-glass accounts
 
-### [Entra Access Governance](https://github.com/RobertMyersCloud/entra-access-governance): governance flows, start to finish
+### [Entra Access Governance](https://github.com/RobertMyersCloud/entra-access-governance): four governance flows
 
 Four flows carried out by hand in a second tenant, each walked through screenshot by screenshot and ending with where the evidence stops.
 
 - A joiner-mover-leaver run: account created, access granted through a group, moved from Finance to HR, then disabled with sessions revoked
 - A quarterly access review on a finance group, where I denied an inactive user with a written reason
 - A PIM activation for Security Reader that required MFA, justification and approval, and went to pending approval
+- Require-MFA and block-outside-US Conditional Access policies, run report-only and checked with What If
 
 ---
 
@@ -75,10 +82,11 @@ I record the state before a change, make it, then prove it worked. When a re-tes
 
 ## Certifications
 
-- Microsoft Applied Skills: Secure identities and access with Microsoft Entra ID
-- Microsoft SC-900, AZ-900
-- CompTIA Security+, Network+
 - GIAC Security Essentials (GSEC), GIAC Foundational Cybersecurity Technologies (GFACT)
+- CompTIA Security+, Network+
+- Microsoft Applied Skills: Get started with identities and access using Microsoft Entra
+- Microsoft SC-900, AZ-900
+- Fortinet Certified Associate in Cybersecurity, FortiGate 7.6 Operator
 - ITIL 4 Foundation
 
 **Next:** MD-102 Endpoint Administrator, then SC-300 Identity and Access Administrator
@@ -87,11 +95,11 @@ I record the state before a change, make it, then prove it worked. When a re-tes
 
 ## Background
 
-**U.S. Navy, 2001-2021**
-- Command IT department lead: Active Directory, account provisioning, CAC/PKI for about 2,150 people
-- Assistant Security Manager: ran the security program day to day for 1,687 people across 42 commands, including access and clearance actions and insider-threat reporting
-- Supply and finance: traced transactions through supply-system records to recover funds and support fraud, waste, and abuse cases
-- Led teams of up to 78 people and held accountability for more than 25,000 assets
+**U.S. Navy, 2001–2021**
+- IT Department Lead (2012–2016): led a two-person IT shop for about 1,300–1,500 users: Active Directory, Group Policy, CAC/PKI, and SIPRNet space security
+- Assistant Security Manager (2016–2021): ran the security program day to day for 1,687 people across 42 active and reserve commands, including clearance actions, insider-threat reporting, and SIPR space access lists
+- Supply and financial management (2001–2013): traced transactions through supply-system records and investigated procurement and asset-accountability matters as the fraud, waste, and abuse point of contact
+- Led 78 people as lead supply chain manager at Maritime Expeditionary Security Squadron 3 and held accountability for more than 25,000 assets
 
 **After the Navy:** Federal Bureau of Prisons, then supply-chain management in aerospace production.
 
