@@ -8,6 +8,15 @@ I ran a command IT department in the Navy: Active Directory, account provisionin
 
 ## Systems Administration
 
+### [AD Infrastructure Lab](https://github.com/RobertMyersCloud/ad-infrastructure-lab): Windows Server 2025 Active Directory
+
+A new forest, `lab.internal`, built on my Proxmox host and recorded phase by phase. Each phase shows the command output, what went wrong, how I found the cause, and how I proved the fix.
+
+- Promoted the first domain controller, then verified DNS, the DC locator records, dcdiag, SYSVOL, the RID pool and the time source
+- Traced an unexplained reboot during promotion to the license monitor, through the event log. The evaluation had never activated, because the server had no DNS server
+- Found the domain controller running two hours off real time with nothing flagging it, and set it up as the domain's external time source
+- Built the OUs, groups, users and a separate admin account with a PowerShell script that's safe to rerun. Fixed it after it reported "created" for 11 accounts a rejected password had left half-built
+
 ### [Prove-It](https://github.com/RobertMyersCloud/prove-it) — network and server infrastructure
 
 The network my lab runs on, built and tested in steps: Ethernet and ARP, routing, NAT, VLAN segmentation with inter-VLAN ACLs, and a protected enclave with router and host firewall rules.
