@@ -26,6 +26,7 @@ A new forest, `lab.internal`, built on my Proxmox host and recorded phase by pha
 - Deployed Windows LAPS: the local admin password rotates into AD, is stored encrypted, and only Domain Admins can read it. The event log shows AD written before the local account
 - Traced a user lockout to its source machine and every attempt through events 4740 and 4771, after turning on the failure auditing the domain didn't have
 - Diagnosed a GPO that silently stopped applying while everything reported success, down to its permissions
+- Restored a deleted user, OU and GPO, each verified identical to a reading taken before the delete: same SIDs, group memberships, links and permissions
 
 ### [Prove-It](https://github.com/RobertMyersCloud/prove-it) — network and server infrastructure
 
