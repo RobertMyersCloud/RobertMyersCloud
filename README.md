@@ -2,7 +2,7 @@
 
 **Systems administration and identity: Windows Server, Active Directory, Microsoft 365 / Entra ID, and Linux.**
 
-I led a two-person IT shop in the Navy: Active Directory, Group Policy, account provisioning, and CAC/PKI for about 1,300–1,500 users. Later, as Assistant Security Manager, I ran the security program day to day for 1,687 people across 42 active and reserve commands. Since then I've rebuilt those skills on my own hardware. I run a Proxmox hypervisor, a segmented VLAN network behind an edge firewall, a Windows Server domain, and a Microsoft Entra ID tenant. Every project here comes from that lab and is backed by evidence I collected myself.
+In the Navy, alongside my primary role as Command Career Counselor, I led IT for an aviation squadron and a Navy Reserve center (2013–2018): Active Directory, Group Policy, account provisioning, and CAC/PKI for about 1,300–1,500 users. As Assistant Security Manager (2016–2021), I ran the security program day to day for 1,687 people across 42 active and reserve commands. Since then I've rebuilt those skills on my own hardware. I run a Proxmox hypervisor, a segmented VLAN network behind an edge firewall, a Windows Server domain, and a Microsoft Entra ID tenant. Every project here comes from that lab and is backed by evidence I collected myself.
 
 ### Start here
 
@@ -101,10 +101,10 @@ I record the state before a change, make it, then prove it worked. When a re-tes
 ## Background
 
 **U.S. Navy, 2001–2021**
-- IT Department Lead (2012–2016): led a two-person IT shop for about 1,300–1,500 users: Active Directory, Group Policy, CAC/PKI, and SIPRNet space security
-- Assistant Security Manager (2016–2021): ran the security program day to day for 1,687 people across 42 active and reserve commands, including clearance actions, insider-threat reporting, and SIPR space access lists
-- Supply and financial management (2001–2013): traced transactions through supply-system records and investigated procurement and asset-accountability matters as the fraud, waste, and abuse point of contact
-- Led 78 people as lead supply chain manager at Maritime Expeditionary Security Squadron 3 and held accountability for more than 25,000 assets
+- IT Department Lead, collateral duty (2013–2018): led IT for an aviation squadron and a Navy Reserve center, about 1,300–1,500 network users: Active Directory, Group Policy, CAC/PKI, and SIPRNet space access lists
+- Assistant Security Manager, collateral duty (2016–2021): ran the security program day to day for 1,687 people across 42 active and reserve commands, including clearance actions, insider-threat reporting, and SIPR space access lists
+- Command Career Counselor (2013–2021): led 58 unit career counselors supporting 1,600 Reserve Sailors, with 98% retention
+- Supply chain and logistics (2001–2013): supply department head and supply LPO; traced transactions through supply-system records and investigated procurement and asset-accountability matters as the fraud, waste, and abuse point of contact
 
 **After the Navy:** Federal Bureau of Prisons, then supply-chain management in aerospace production.
 
