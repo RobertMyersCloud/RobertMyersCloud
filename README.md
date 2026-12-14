@@ -6,7 +6,7 @@ I led a two-person IT shop in the Navy: Active Directory, Group Policy, account 
 
 ### Start here
 
-1. **[AD Infrastructure Lab](https://github.com/RobertMyersCloud/ad-infrastructure-lab)**: a Windows Server 2025 forest built from scratch, with an unexplained reboot and a two-hour time drift traced and fixed
+1. **[AD Infrastructure Lab](https://github.com/RobertMyersCloud/ad-infrastructure-lab)**: a Windows Server 2025 domain built from scratch, with Group Policy, Windows LAPS and three break-and-fix cases traced through the event logs
 2. **[Entra Identity Lab](https://github.com/RobertMyersCloud/entra-identity-lab)**: Microsoft 365 tenant administration, including finding four standing Global Administrators and writing the plan to cut that to two break-glass accounts
 3. **[Entra Access Governance](https://github.com/RobertMyersCloud/entra-access-governance)**: joiner-mover-leaver, access review, PIM activation and report-only Conditional Access, each shown up to where the evidence stops
 
@@ -22,6 +22,10 @@ A new forest, `lab.internal`, built on my Proxmox host and recorded phase by pha
 - Traced an unexplained reboot during promotion to the license monitor, through the event log. The evaluation had never activated, because the server had no DNS server
 - Found the domain controller running two hours off real time with nothing flagging it, and set it up as the domain's external time source
 - Built the OUs, groups, users and a separate admin account with a PowerShell script that's safe to rerun. Fixed it after it reported "created" for 11 accounts a rejected password had left half-built
+- Joined a Windows 11 workstation directly into its OU and set a CIS-aligned password and lockout policy. Before that, the domain never locked an account
+- Deployed Windows LAPS: the local admin password rotates into AD, is stored encrypted, and only Domain Admins can read it. The event log shows AD written before the local account
+- Traced a user lockout to its source machine and every attempt through events 4740 and 4771, after turning on the failure auditing the domain didn't have
+- Diagnosed a GPO that silently stopped applying while everything reported success, down to its permissions
 
 ### [Prove-It](https://github.com/RobertMyersCloud/prove-it) — network and server infrastructure
 
