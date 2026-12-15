@@ -1,8 +1,16 @@
 # Robert J. Myers
 
-**Systems administration and identity: Windows Server, Active Directory, Microsoft 365 / Entra ID, and Linux.**
+**Microsoft IT support, systems administration and identity: Active Directory, Microsoft 365, Entra ID, Intune and Windows Server.**
 
 In the Navy, alongside my primary role as Command Career Counselor, I led IT for an aviation squadron and a Navy Reserve center (2013–2018): Active Directory, Group Policy, account provisioning, and CAC/PKI for about 1,300–1,500 users. As Assistant Security Manager (2016–2021), I ran the security program day to day for 1,687 people across 42 active and reserve commands. Since then I've rebuilt those skills on my own hardware. I run a Proxmox hypervisor, a segmented VLAN network behind an edge firewall, a Windows Server domain, and a Microsoft Entra ID tenant. Every project here comes from that lab and is backed by evidence I collected myself.
+
+### Support cases
+
+These are controlled lab cases, written from the evidence collected during the test. They show the checks, fix and verification; no production ticket or end-user interaction is implied.
+
+- **[Account lockout](https://github.com/RobertMyersCloud/ad-infrastructure-lab/tree/main/04-break-fix#break-1-account-lockout):** Event 4740 identified WS01 as the source; 4771 events showed five wrong-password attempts. After confirming retries had stopped, I unlocked the account and verified `LockedOut` and `badPwdCount` returned to their baseline values.
+- **[GPO stopped applying](https://github.com/RobertMyersCloud/ad-infrastructure-lab/tree/main/04-break-fix#break-2-a-gpo-that-silently-stops-applying):** `gpupdate` reported success, but `gpresult` showed the policy filtered out. I restored the missing Apply permission, refreshed policy on WS01, and verified both `gpresult` and the registry settings.
+- **[Intune device noncompliance](https://github.com/RobertMyersCloud/entra-identity-lab/blob/main/14-security-operations-iam-support/investigations/INV-03-pilot-laptop-went-noncompliant.md):** Per-setting results isolated an invalid password-policy value. I changed only that value, synced the pilot laptop, and verified the setting and overall device state became compliant.
 
 ### Start here
 
